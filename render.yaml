@@ -1,4 +1,4 @@
-# Render reads this file to set up the site. Every push to main redeploys it.
+# Render reads this file to set up the site and the backend. Pushing to main redeploys them.
 services:
   - type: web
     name: edai-landing
@@ -13,3 +13,14 @@ services:
       - path: /*
         name: X-Content-Type-Options
         value: nosniff
+
+  # Backend for the app. The free plan sleeps when idle; the landing page does not depend on it.
+  - type: web
+    name: edai-api
+    runtime: node
+    plan: free
+    branch: main
+    rootDir: api
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
